@@ -1,0 +1,2493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Closet Edit — Your style already exists.</title>
+<meta name="description" content="An AI-powered personal stylist that creates daily outfit suggestions from the clothes you already own. No new purchases. No ads. Just your wardrobe." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #F5F2ED;
+    --ink: #1C1C1A;
+    --muted: #8C8880;
+    --charcoal: #141412;
+    --accent: #822971;
+    --accent-hover: #6B1E5C;
+    --line: rgba(28,28,26,0.14);
+    --line-strong: rgba(28,28,26,0.28);
+    --line-dark: rgba(245,242,237,0.14);
+    --line-dark-strong: rgba(245,242,237,0.32);
+    --serif: "Cormorant Garamond", "Times New Roman", serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --maxw: 1360px;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  *,
+  *::before,
+  *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.035;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  img { max-width: 100%; display: block; }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 2;
+  }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 0 22px; }
+  }
+
+  /* ---------- Typography ---------- */
+
+  h1, h2, h3, h4 {
+    font-family: var(--serif);
+    font-weight: 300;
+    margin: 0;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  h1 {
+    font-size: clamp(56px, 10vw, 120px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    font-weight: 300;
+  }
+
+  h2 {
+    font-size: clamp(44px, 6.6vw, 84px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    font-weight: 300;
+  }
+
+  h3 {
+    font-family: var(--sans);
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  p {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+  }
+
+  .eyebrow,
+  .label {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .lede {
+    font-family: var(--sans);
+    font-size: clamp(16px, 1.3vw, 18px);
+    line-height: 1.6;
+    color: var(--ink);
+    max-width: 46ch;
+    font-weight: 300;
+  }
+
+  .italic { font-style: italic; font-weight: 300; font-family: var(--serif); }
+
+  .serif { font-family: var(--serif); }
+  .sans { font-family: var(--sans); }
+
+  /* ---------- Buttons ---------- */
+
+  .btn {
+    --mx: 0px;
+    --my: 0px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 17px 28px;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 400;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    cursor: pointer;
+    transform: translate3d(var(--mx), var(--my), 0);
+    transition:
+      transform 500ms var(--ease-back),
+      background 220ms ease,
+      color 220ms ease,
+      border-color 220ms ease;
+  }
+
+  .btn.is-magnet {
+    transition:
+      transform 80ms linear,
+      background 220ms ease,
+      color 220ms ease,
+      border-color 220ms ease;
+  }
+
+  .btn:hover { background: var(--charcoal); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .btn-ghost:hover { background: var(--ink); color: var(--bg); }
+
+  .btn-sm { padding: 12px 20px; font-size: 11px; }
+
+  /* Accent overrides — nav "Try it free" + final CTA "Try it free" */
+  .nav-btn,
+  .final .btn:not(.btn-ghost) {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+  }
+
+  .nav-btn:hover,
+  .final .btn:not(.btn-ghost):hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .arrow {
+    display: inline-block;
+    transition: transform 0.35s var(--ease-out-expo);
+    font-family: var(--sans);
+  }
+
+  .btn:hover .arrow { transform: translateX(5px); }
+
+  /* ---------- Custom cursor ---------- */
+
+  @media (hover: hover) and (pointer: fine) {
+    html.has-cursor, html.has-cursor * { cursor: none !important; }
+
+    .cursor-dot {
+      position: fixed;
+      top: 0; left: 0;
+      width: 8px;
+      height: 8px;
+      background: var(--ink);
+      border: 1px solid var(--ink);
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 50%;
+      transform: translate3d(-50%, -50%, 0);
+      will-change: transform, width, height, background, border-color;
+      transition:
+        width 350ms var(--ease-out-expo),
+        height 350ms var(--ease-out-expo),
+        background 350ms var(--ease-out-expo),
+        border-color 350ms var(--ease-out-expo),
+        opacity 300ms ease;
+    }
+
+    .cursor-dot.is-hover {
+      width: 44px;
+      height: 44px;
+      background: transparent;
+    }
+
+    .cursor-dot.is-dark {
+      background: var(--bg);
+      border-color: var(--bg);
+    }
+
+    .cursor-dot.is-dark.is-hover {
+      background: transparent;
+      border-color: var(--bg);
+    }
+
+    .cursor-dot.is-hidden { opacity: 0; }
+  }
+
+  /* ---------- Nav ---------- */
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: transparent;
+    border-bottom: 0.5px solid transparent;
+    transition:
+      background 320ms ease,
+      border-color 320ms ease,
+      backdrop-filter 320ms ease;
+  }
+
+  .nav.scrolled {
+    background: rgba(245,242,237,0.84);
+    border-bottom-color: var(--line);
+    backdrop-filter: saturate(150%) blur(14px);
+    -webkit-backdrop-filter: saturate(150%) blur(14px);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 32px;
+    max-width: var(--maxw);
+    margin: 0 auto;
+  }
+
+  .wordmark {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .wordmark .thin { font-weight: 300; font-style: italic; color: var(--muted); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+
+  .nav-link {
+    display: inline-grid;
+    place-items: center;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1;
+    padding: 4px 0;
+  }
+
+  .nav-link > span {
+    grid-column: 1;
+    grid-row: 1;
+    transition: opacity 220ms var(--ease-out-expo);
+    white-space: nowrap;
+  }
+
+  .nav-link .nav-serif {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 18px;
+    opacity: 0;
+  }
+
+  .nav-link:hover .nav-sans { opacity: 0; }
+  .nav-link:hover .nav-serif { opacity: 1; }
+
+  .nav-btn {
+    padding: 12px 22px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+  }
+
+  @media (max-width: 820px) {
+    .nav-links .nav-link { display: none; }
+  }
+
+  /* ---------- Section scaffolding ---------- */
+
+  section {
+    padding: clamp(90px, 11vw, 160px) 0;
+    position: relative;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 48px;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .section-label .line {
+    width: 48px;
+    height: 0.5px;
+    background: var(--muted);
+  }
+
+  /* ---------- Reveal utilities ---------- */
+
+  .split { display: inline; }
+  .split .word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.55em);
+    transition:
+      opacity 900ms var(--ease-out-expo),
+      transform 900ms var(--ease-out-expo),
+      filter 900ms var(--ease-out-expo);
+    will-change: transform, opacity, filter;
+  }
+  .split.in .word { opacity: 1; transform: translateY(0); }
+
+  .split.bleed .word:last-child { filter: blur(4px); }
+  .split.bleed.in .word:last-child {
+    filter: blur(0);
+    transition-duration: 600ms, 900ms, 600ms;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+      opacity 1000ms var(--ease-out-expo),
+      transform 1000ms var(--ease-out-expo);
+    will-change: transform, opacity;
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* ---------- Hero ---------- */
+
+  .hero {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: clamp(80px, 10vw, 140px);
+    padding-bottom: clamp(60px, 8vw, 120px);
+    border-bottom: 0.5px solid var(--line);
+    position: relative;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 56px;
+    align-items: end;
+  }
+
+  @media (min-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 2fr 1fr;
+      gap: 80px;
+      align-items: end;
+    }
+  }
+
+  .hero h1 {
+    max-width: 14ch;
+    font-family: var(--serif);
+    font-weight: 300;
+  }
+
+  .hero h1 .soft {
+    color: var(--muted);
+    font-weight: 300;
+    font-style: italic;
+    display: block;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    max-width: 380px;
+    padding-bottom: clamp(6px, 1vw, 24px);
+  }
+
+  .hero-meta .sub {
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink);
+    font-weight: 300;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .hero-foot {
+    position: absolute;
+    left: 32px;
+    right: 32px;
+    bottom: 28px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 720px) {
+    .hero-foot { position: static; margin-top: 60px; padding: 0; }
+  }
+
+  /* ---------- Philosophy (Features) ---------- */
+
+  .features {
+    border-bottom: 0.5px solid var(--line);
+  }
+
+  .features-head {
+    margin-bottom: clamp(70px, 9vw, 120px);
+  }
+
+  .features-head h2 {
+    font-size: clamp(44px, 8.4vw, 108px);
+    line-height: 1.02;
+    max-width: 18ch;
+    font-weight: 300;
+  }
+
+  .features-head h2 em {
+    font-style: italic;
+    font-family: var(--serif);
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .features-lede {
+    margin-top: 32px;
+    max-width: 54ch;
+  }
+
+  .features-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
+
+  @media (min-width: 900px) {
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+    .features-grid .feature:nth-child(1) { margin-left: 0; margin-top: 0; }
+    .features-grid .feature:nth-child(2) { margin-left: 80px; margin-top: 56px; }
+    .features-grid .feature:nth-child(3) { margin-left: 40px; margin-top: 28px; }
+  }
+
+  .feature {
+    position: relative;
+    padding-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 36ch;
+  }
+
+  .feature::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 0.5px;
+    background: var(--ink);
+    width: 0;
+    transition: width 1100ms var(--ease-out-expo);
+  }
+
+  .feature.in::before { width: 100%; }
+
+  .feature-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 20px;
+    color: var(--muted);
+    font-weight: 300;
+    letter-spacing: 0;
+  }
+
+  .feature h3 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 2.6vw, 34px);
+    font-weight: 300;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    text-transform: none;
+    max-width: 16ch;
+  }
+
+  .feature p {
+    font-size: 14.5px;
+    color: var(--ink);
+    line-height: 1.65;
+    max-width: 34ch;
+    font-weight: 400;
+  }
+
+  /* ---------- How it works ---------- */
+
+  .how {
+    border-bottom: 0.5px solid var(--line);
+    overflow: hidden;
+  }
+
+  .how-head {
+    margin-bottom: clamp(80px, 10vw, 140px);
+  }
+
+  .how-head h2 {
+    max-width: 20ch;
+    font-size: clamp(44px, 6.6vw, 84px);
+  }
+
+  .how-lede { margin-top: 28px; max-width: 52ch; }
+
+  .how-steps {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(80px, 10vw, 140px);
+  }
+
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: end;
+    min-height: clamp(180px, 22vw, 260px);
+  }
+
+  @media (min-width: 900px) {
+    .step {
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+    .step:nth-child(2) { padding-left: clamp(60px, 12vw, 180px); }
+    .step:nth-child(3) { padding-left: clamp(30px, 6vw, 80px); }
+  }
+
+  .step-num {
+    position: absolute;
+    top: -0.25em;
+    left: -0.08em;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(140px, 22vw, 260px);
+    line-height: 0.82;
+    color: var(--ink);
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: 0;
+    letter-spacing: -0.04em;
+    user-select: none;
+  }
+
+  .step-body { position: relative; z-index: 2; }
+
+  .step-body h3 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4.2vw, 56px);
+    font-weight: 300;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+    text-transform: none;
+    margin-bottom: 18px;
+    max-width: 18ch;
+  }
+
+  .step-body p {
+    font-size: 15px;
+    color: var(--ink);
+    max-width: 40ch;
+    line-height: 1.65;
+    font-weight: 400;
+  }
+
+  .step-aside {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 8px;
+    border-top: 0.5px solid var(--line);
+    align-self: start;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ---------- App showcase (scroll-driven) ---------- */
+
+  .showcase {
+    height: 400vh;
+    background: var(--charcoal);
+    color: var(--bg);
+    position: relative;
+    border-bottom: 0.5px solid var(--line-dark);
+    padding: 0;
+  }
+
+  .showcase-pin {
+    position: sticky;
+    top: 10vh;
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(24px, 4vh, 48px) 0;
+  }
+
+  .showcase-header { margin-bottom: clamp(24px, 4vw, 48px); }
+
+  .showcase-label {
+    color: rgba(245,242,237,0.58);
+    margin-bottom: 0;
+  }
+  .showcase-label .line { background: rgba(245,242,237,0.4); }
+
+  .showcase-stage {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: clamp(32px, 5vw, 80px);
+    align-items: center;
+  }
+
+  @media (max-width: 900px) {
+    .showcase { height: 420vh; }
+    .showcase-pin { top: 6vh; height: 90vh; justify-content: flex-start; padding-top: 20px; }
+    .showcase-stage {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      justify-items: center;
+    }
+    .chapters { order: 2; width: 100%; max-width: 420px; min-height: 180px !important; }
+    .phone-frame { order: 1; }
+    .showcase-header { margin-bottom: 16px; }
+  }
+
+  .chapters {
+    position: relative;
+    min-height: 280px;
+  }
+
+  .chapter {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 200ms ease, transform 200ms ease;
+    pointer-events: none;
+    max-width: 460px;
+  }
+
+  .chapter.active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 400ms ease 200ms, transform 400ms ease 200ms;
+    pointer-events: auto;
+  }
+
+  .chap-num {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(245,242,237,0.58);
+    margin-bottom: 26px;
+    font-weight: 400;
+  }
+
+  .chap-headline {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(30px, 4.4vw, 48px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--bg);
+    margin: 0 0 20px;
+    text-transform: none;
+    max-width: 15ch;
+  }
+
+  .chap-body {
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: rgba(245,242,237,0.78);
+    max-width: 40ch;
+  }
+
+  /* Phone frame */
+  .phone-frame {
+    width: 290px;
+    height: 620px;
+    background: #FAFAF8;
+    border: 10px solid #1C1C1A;
+    border-radius: 44px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 767px) {
+    .phone-frame { width: 260px; height: 555px; border-radius: 40px; }
+  }
+
+  .dynamic-island {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 28px;
+    background: #1C1C1A;
+    border-radius: 14px;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .phone-screen {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #FAFAF8;
+    color: #1C1C1A;
+  }
+
+  .screen {
+    position: absolute;
+    inset: 0;
+    padding: 58px 18px 20px;
+    opacity: 0;
+    transition: opacity 200ms ease;
+    pointer-events: none;
+    color: #1C1C1A;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .screen.active {
+    opacity: 1;
+    transition: opacity 400ms ease 200ms;
+    pointer-events: auto;
+  }
+
+  /* --- Chapter 1: Upload --- */
+
+  .upload-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0 4px;
+  }
+
+  .upload-item {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 400ms ease, transform 400ms ease;
+  }
+  .upload-item.visible { opacity: 1; transform: translateY(0); }
+
+  .upload-item .thumb {
+    width: 100%;
+    aspect-ratio: 1;
+    background: #E8E4DF;
+    border-radius: 12px;
+    margin-bottom: 6px;
+  }
+
+  .upload-item .bar-s {
+    height: 5px;
+    width: 40%;
+    background: #D6D1C8;
+    border-radius: 3px;
+    margin-bottom: 4px;
+  }
+
+  .upload-item .bar-l {
+    height: 5px;
+    width: 65%;
+    background: #C8C3B8;
+    border-radius: 3px;
+  }
+
+  .check-badge {
+    position: absolute;
+    top: 52px;
+    right: 14px;
+    width: 28px;
+    height: 28px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.4);
+    transition: opacity 400ms var(--ease-back), transform 400ms var(--ease-back);
+    box-shadow: 0 4px 12px rgba(130,41,113,0.35);
+    z-index: 5;
+  }
+  .check-badge.visible { opacity: 1; transform: scale(1); }
+  .check-badge svg { width: 16px; height: 16px; display: block; }
+
+  /* --- Chapter 2: Style --- */
+
+  .style-question {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    color: #1C1C1A;
+    text-align: center;
+    padding: 16px 10px 22px;
+    opacity: 0;
+    transition: opacity 400ms ease;
+  }
+  .style-question.visible { opacity: 1; }
+
+  .style-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    padding: 0 4px;
+  }
+
+  .chip {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 400;
+    padding: 7px 13px;
+    background: transparent;
+    color: #1C1C1A;
+    border: 0.5px solid rgba(28,28,26,0.35);
+    border-radius: 999px;
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 300ms ease,
+      transform 300ms ease,
+      background 380ms ease,
+      color 380ms ease,
+      border-color 380ms ease;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  .chip.visible { opacity: 1; transform: translateY(0); }
+  .chip.selected {
+    background: #1C1C1A;
+    color: #FAFAF8;
+    border-color: #1C1C1A;
+  }
+
+  /* --- Chapter 3: Outfit --- */
+
+  .screen[data-chapter="2"] { padding: 54px 14px 18px; }
+
+  .chat-area {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .user-bubble {
+    align-self: flex-end;
+    background: #1C1C1A;
+    color: #FAFAF8;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 400;
+    padding: 8px 14px;
+    border-radius: 18px;
+    max-width: 72%;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 300ms ease, transform 300ms ease;
+  }
+  .user-bubble.visible { opacity: 1; transform: translateY(0); }
+
+  .assistant-card {
+    background: #F4F1EC;
+    border-radius: 16px;
+    padding: 12px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 400ms ease, transform 400ms ease;
+  }
+  .assistant-card.visible { opacity: 1; transform: translateY(0); }
+
+  .outfit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .outfit-grid .thumb {
+    aspect-ratio: 1;
+    background: #E8E4DF;
+    border-radius: 10px;
+    opacity: 0;
+    transform: scale(0.94);
+    transition: opacity 300ms ease, transform 300ms ease;
+  }
+  .outfit-grid .thumb.visible { opacity: 1; transform: scale(1); }
+
+  .outfit-title {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: #1C1C1A;
+    margin-bottom: 8px;
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+  .outfit-title.visible { opacity: 1; }
+
+  .tag-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+
+  .tag-chips span {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 8px;
+    background: #E8E4DF;
+    color: #3A3A36;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 300ms ease, transform 300ms ease;
+  }
+  .tag-chips span.visible { opacity: 1; transform: translateY(0); }
+
+  .ft-label {
+    font-family: var(--sans);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: #8C8880;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+  .ft-label.visible { opacity: 1; }
+
+  .accessories {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .accessories .circ {
+    width: 26px;
+    height: 26px;
+    background: #E8E4DF;
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 300ms ease, transform 300ms ease;
+  }
+  .accessories .circ.visible { opacity: 1; transform: scale(1); }
+
+  .outfit-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .outfit-actions button {
+    flex: 1;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    padding: 8px;
+    background: transparent;
+    color: #1C1C1A;
+    border: 0.5px solid rgba(28,28,26,0.35);
+    border-radius: 8px;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 300ms ease, transform 300ms ease;
+  }
+  .outfit-actions button.visible { opacity: 1; transform: translateY(0); }
+
+  /* --- Chapter 4: CTA --- */
+
+  .screen[data-chapter="3"] { padding: 58px 18px 20px; }
+
+  .home-header {
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 600;
+    color: #1C1C1A;
+    text-align: center;
+    margin-top: 8px;
+    opacity: 0;
+    transition: opacity 400ms ease;
+  }
+
+  .home-subtitle {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 400;
+    color: #8C8880;
+    text-align: center;
+    margin-top: 2px;
+    margin-bottom: 34px;
+    opacity: 0;
+    transition: opacity 400ms ease;
+  }
+
+  .sparkle {
+    width: 54px;
+    height: 54px;
+    background: var(--accent);
+    margin: 6px auto 24px;
+    clip-path: polygon(
+      50% 0%, 56% 44%, 100% 50%, 56% 56%,
+      50% 100%, 44% 56%, 0% 50%, 44% 44%
+    );
+    opacity: 0;
+    transform: scale(0.4) rotate(-20deg);
+    transition: opacity 500ms var(--ease-back), transform 500ms var(--ease-back);
+  }
+  .sparkle.visible { opacity: 1; transform: scale(1) rotate(0deg); }
+
+  .home-prompt {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: #8C8880;
+    text-align: center;
+    margin-bottom: 18px;
+    opacity: 0;
+    transition: opacity 400ms ease;
+  }
+
+  .home-input {
+    height: 38px;
+    background: #F4F1EC;
+    border-radius: 999px;
+    width: 100%;
+    margin-bottom: 14px;
+    opacity: 0;
+    transition: opacity 400ms ease;
+    position: relative;
+  }
+
+  .home-input::before {
+    content: "";
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38%;
+    height: 5px;
+    background: #D6D1C8;
+    border-radius: 3px;
+  }
+
+  .home-cta {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #FAFAF8;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 13px;
+    border-radius: 8px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 400ms ease, transform 400ms ease, background 220ms ease;
+  }
+  .home-cta:hover { background: var(--accent-hover); }
+  .home-cta .arrow { transition: transform 0.25s var(--ease-out-expo); font-family: var(--sans); }
+  .home-cta:hover .arrow { transform: translateX(4px); }
+
+  .home-header.visible,
+  .home-subtitle.visible,
+  .home-prompt.visible,
+  .home-input.visible,
+  .home-cta.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---------- Pricing ---------- */
+
+  .pricing { border-bottom: 0.5px solid var(--line); }
+
+  .pricing-head { text-align: center; margin-bottom: 56px; }
+
+  .pricing-head h2 {
+    margin: 0 auto 20px;
+    max-width: 20ch;
+    font-style: italic;
+    font-family: var(--serif);
+    font-weight: 300;
+  }
+
+  .pricing-head p {
+    max-width: 52ch;
+    margin: 0 auto;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+  }
+
+  .toggle-wrap {
+    margin-top: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .toggle {
+    position: relative;
+    display: inline-flex;
+    border: 0.5px solid var(--ink);
+    background: transparent;
+    padding: 4px;
+  }
+
+  .toggle .pill {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    background: var(--ink);
+    transform: translateX(0);
+    transition: transform 500ms var(--ease-out-expo);
+    z-index: 0;
+  }
+
+  .toggle[data-state="monthly"] .pill { transform: translateX(100%); }
+
+  .toggle button {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+    border: 0;
+    padding: 11px 26px;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    cursor: pointer;
+    transition: color 380ms var(--ease-out-expo);
+    font-weight: 400;
+    min-width: 112px;
+  }
+
+  .toggle button.active { color: var(--bg); }
+
+  .save-note {
+    font-family: var(--sans);
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 1;
+    transform: translateX(0);
+    transition: opacity 320ms var(--ease-out-expo), transform 320ms var(--ease-out-expo);
+  }
+
+  .save-note.hidden {
+    opacity: 0;
+    transform: translateX(-8px);
+    pointer-events: none;
+  }
+
+  .plans {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 72px;
+    border-top: 0.5px solid var(--line);
+  }
+
+  @media (min-width: 820px) {
+    .plans { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .plan {
+    padding: 48px 32px 48px;
+    background: transparent;
+    border-bottom: 0.5px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  @media (min-width: 820px) {
+    .plan { border-right: 0.5px solid var(--line); border-bottom: 0.5px solid var(--line); padding: 56px 40px; }
+    .plan:last-child { border-right: none; }
+  }
+
+  /* Standard (featured) plan — accent background */
+  .plan.featured {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .plan.featured h3,
+  .plan.featured .price,
+  .plan.featured .price-cents,
+  .plan.featured .plan-ul li { color: var(--bg); }
+
+  .plan.featured .plan-tagline,
+  .plan.featured .price-period,
+  .plan.featured .plan-ul li::before { color: rgba(245,242,237,0.75); }
+
+  .plan.featured .btn {
+    background: var(--bg);
+    color: var(--ink);
+    border-color: var(--bg);
+  }
+
+  .plan.featured .btn:hover { background: #FFFEFA; border-color: #FFFEFA; }
+
+  .badge {
+    position: absolute;
+    top: 22px;
+    right: 28px;
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(245,242,237,0.85);
+  }
+
+  .plan h3 {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    font-style: italic;
+  }
+
+  .plan-tagline {
+    margin-top: 8px;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--muted);
+    min-height: 42px;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .price-block {
+    margin: 36px 0 28px;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    border-top: 0.5px solid var(--line);
+    padding-top: 28px;
+  }
+
+  .plan.featured .price-block { border-top-color: rgba(245,242,237,0.2); }
+
+  .price-anim {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0;
+    transition: opacity 150ms ease;
+  }
+  .price-anim.fade { opacity: 0; }
+
+  .price {
+    font-family: var(--serif);
+    font-size: 72px;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .price-cents {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+
+  .price-period {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: 8px;
+    letter-spacing: 0.04em;
+  }
+
+  .plan-ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .plan-ul li {
+    position: relative;
+    padding-left: 24px;
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  .plan-ul li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--muted);
+  }
+
+  .plan .btn {
+    margin-top: auto;
+    width: 100%;
+  }
+
+  .plan-billing {
+    margin-top: 14px;
+    font-family: var(--sans);
+    font-size: 10.5px;
+    color: var(--muted);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition: opacity 150ms ease;
+  }
+
+  .plan-billing.fade { opacity: 0; }
+
+  .plan.featured .plan-billing { color: rgba(245,242,237,0.7); }
+
+  /* ---------- Validation ---------- */
+
+  .validation {
+    background: var(--charcoal);
+    color: var(--bg);
+  }
+
+  .validation .section-label { color: rgba(245,242,237,0.55); }
+  .validation .section-label .line { background: rgba(245,242,237,0.4); }
+
+  .validation-head h2 {
+    color: var(--bg);
+    max-width: 20ch;
+    font-family: var(--serif);
+    font-weight: 300;
+  }
+
+  .validation-head h2 em {
+    font-style: italic;
+    font-family: var(--serif);
+    color: rgba(245,242,237,0.55);
+  }
+
+  .validation-head .lede {
+    color: rgba(245,242,237,0.75);
+    max-width: 58ch;
+    margin-top: 32px;
+  }
+
+  .stats {
+    margin-top: clamp(70px, 9vw, 120px);
+    display: flex;
+    flex-direction: column;
+    border-top: 0.5px solid var(--line-dark-strong);
+  }
+
+  .stat {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    align-items: end;
+    padding: clamp(32px, 4vw, 56px) 0 clamp(28px, 3vw, 44px);
+    border-bottom: 0.5px solid var(--line-dark);
+  }
+
+  @media (min-width: 820px) {
+    .stat {
+      grid-template-columns: 1.2fr 1fr;
+      gap: 60px;
+      align-items: end;
+    }
+  }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: clamp(84px, 13vw, 160px);
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    line-height: 0.88;
+    color: var(--bg);
+    font-variant-numeric: tabular-nums;
+    font-style: italic;
+  }
+
+  .stat-num .unit {
+    font-size: 0.4em;
+    letter-spacing: -0.01em;
+    color: rgba(245,242,237,0.55);
+    margin-left: 6px;
+    font-style: italic;
+  }
+
+  .stat-label {
+    font-family: var(--sans);
+    font-size: 14.5px;
+    color: rgba(245,242,237,0.78);
+    max-width: 36ch;
+    line-height: 1.6;
+    font-weight: 300;
+    padding-bottom: clamp(12px, 2vw, 20px);
+  }
+
+  .stat-label em {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--bg);
+    font-weight: 300;
+  }
+
+  /* ---------- Final CTA ---------- */
+
+  .final {
+    padding: clamp(140px, 18vw, 260px) 0;
+    text-align: center;
+    border-bottom: 0.5px solid var(--line);
+  }
+
+  .final h2 {
+    font-family: var(--serif);
+    font-size: clamp(52px, 9vw, 120px);
+    line-height: 1.0;
+    max-width: 16ch;
+    margin: 0 auto;
+    letter-spacing: -0.02em;
+    font-weight: 300;
+  }
+
+  .final h2 .soft {
+    color: var(--muted);
+    font-weight: 300;
+    font-style: italic;
+    display: block;
+  }
+
+  .final .btn { margin-top: 56px; }
+
+  .final .fine {
+    margin-top: 22px;
+    font-family: var(--sans);
+    font-size: 10.5px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ---------- Footer ---------- */
+
+  footer {
+    padding: 52px 0;
+    background: var(--bg);
+  }
+
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    color: var(--muted);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .foot .foot-links { display: flex; gap: 28px; }
+  .foot .foot-links a { transition: color 200ms ease; }
+  .foot .foot-links a:hover { color: var(--ink); }
+
+  /* ---------- Scroll to top ---------- */
+
+  .to-top {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    width: 44px;
+    height: 44px;
+    background: var(--ink);
+    color: var(--bg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    line-height: 1;
+    border: 0;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(12px) scale(0.92);
+    pointer-events: none;
+    transition:
+      opacity 400ms var(--ease-out-expo),
+      transform 500ms var(--ease-back),
+      background 220ms ease;
+    z-index: 40;
+    font-family: var(--sans);
+  }
+
+  .to-top.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .to-top:hover { background: var(--charcoal); }
+
+  /* ---------- Selection ---------- */
+
+  ::selection { background: var(--ink); color: var(--bg); }
+
+  /* ---------- Reduced motion ---------- */
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-delay: 0ms !important;
+      transition-duration: 0.001ms !important;
+      transition-delay: 0ms !important;
+      scroll-behavior: auto !important;
+    }
+    .split .word,
+    .reveal,
+    .feature::before {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+      width: 100% !important;
+    }
+    .chapter,
+    .screen,
+    .upload-item,
+    .check-badge,
+    .style-question,
+    .chip,
+    .user-bubble,
+    .assistant-card,
+    .outfit-grid .thumb,
+    .outfit-title,
+    .tag-chips span,
+    .ft-label,
+    .accessories .circ,
+    .outfit-actions button,
+    .home-header,
+    .home-subtitle,
+    .sparkle,
+    .home-prompt,
+    .home-input,
+    .home-cta {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    html.has-cursor,
+    html.has-cursor * { cursor: auto !important; }
+    .cursor-dot { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-dot" aria-hidden="true"></div>
+
+<!-- ====================== NAV ====================== -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="wordmark">The Closet Edit<span class="thin">.</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#how" class="nav-link">
+        <span class="nav-sans">How it works</span>
+        <span class="nav-serif">How it works</span>
+      </a>
+      <a href="#pricing" class="nav-link">
+        <span class="nav-sans">Pricing</span>
+        <span class="nav-serif">Pricing</span>
+      </a>
+      <a href="#proof" class="nav-link">
+        <span class="nav-sans">Why it works</span>
+        <span class="nav-serif">Why it works</span>
+      </a>
+      <a class="btn nav-btn" href="https://chic-curator.lovable.app/auth">Try it free <span class="arrow">→</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ====================== HERO ====================== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow reveal" data-reveal-delay="0" style="margin-bottom:36px">— Personal styling, reimagined</div>
+          <h1>
+            <span class="split bleed" data-split-delay="120">Your style already exists.</span><br />
+            <span class="split soft" data-split-delay="900">We just help you see it.</span>
+          </h1>
+        </div>
+        <div class="hero-meta">
+          <p class="sub reveal" data-reveal-delay="1100">A quiet, daily outfit suggestion drawn entirely from the clothes already hanging in your closet. No new purchases. No ads. Just a clearer way to get dressed.</p>
+          <div class="hero-ctas reveal" data-reveal-delay="1250">
+            <a class="btn magnet" href="https://chic-curator.lovable.app/auth">Try it free <span class="arrow">→</span></a>
+            <a class="btn btn-ghost" href="#how">See how it works</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-foot reveal" data-reveal-delay="1400">
+      <span>Est. Madrid — 2026</span>
+      <span>No new purchases</span>
+      <span>No advertising</span>
+      <span>Made for your wardrobe</span>
+    </div>
+  </section>
+
+  <!-- ====================== FEATURES ====================== -->
+  <section class="features">
+    <div class="wrap">
+      <div class="features-head">
+        <div class="section-label reveal"><span class="line"></span><span>01 — Philosophy</span></div>
+        <h2 class="reveal">A stylist that <em>works with</em> what you <em>own</em>.</h2>
+        <p class="lede features-lede reveal">We don't push more clothes into your life. We help you rediscover the ones already in it — the pieces you forgot, the combinations you never tried, the outfits that were always there.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature">
+          <span class="feature-num reveal">I.</span>
+          <h3 class="reveal">Your wardrobe, not ours.</h3>
+          <p class="reveal">Every suggestion is drawn from clothes you already own. No affiliate links. No product placements. No brand we're quietly selling to you.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-num reveal">II.</span>
+          <h3 class="reveal">Feels like inspiration, not software.</h3>
+          <p class="reveal">A single, beautifully composed look each day. It reads like a magazine page — not a dashboard, not a notification, not an algorithm shouting for attention.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-num reveal">III.</span>
+          <h3 class="reveal">Private by design.</h3>
+          <p class="reveal">Your wardrobe is yours. We never sell, share, or train third-party models on your data. What's in your closet stays in your closet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== HOW IT WORKS ====================== -->
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="how-head">
+        <div class="section-label reveal"><span class="line"></span><span>02 — The process</span></div>
+        <h2 class="reveal">Three quiet steps. Then a wardrobe that works.</h2>
+        <p class="lede how-lede reveal">Getting started takes a few minutes. After that, the hardest part of the morning — deciding what to wear — simply isn't there anymore.</p>
+      </div>
+
+      <div class="how-steps">
+        <div class="step">
+          <span class="step-num" aria-hidden="true">01</span>
+          <div class="step-body">
+            <h3 class="reveal">Upload your closet.</h3>
+            <p class="reveal">Snap the pieces you wear, or photograph your whole rail at once. We tag fabric, colour, silhouette and season — you don't lift a finger after the shutter clicks.</p>
+          </div>
+          <div class="step-aside reveal">— Two minutes, on average</div>
+        </div>
+
+        <div class="step">
+          <span class="step-num" aria-hidden="true">02</span>
+          <div class="step-body">
+            <h3 class="reveal">Tell us who you are.</h3>
+            <p class="reveal">A few preferences — how you like to feel, what you reach for, what you avoid. Your taste becomes the brief. The app learns, gently, from every yes and no.</p>
+          </div>
+          <div class="step-aside reveal">— A quiet conversation</div>
+        </div>
+
+        <div class="step">
+          <span class="step-num" aria-hidden="true">03</span>
+          <div class="step-body">
+            <h3 class="reveal">Receive your edit.</h3>
+            <p class="reveal">Each morning, a single outfit — considered, contextual, composed from garments you already love. Save it, swap it, or ask for another.</p>
+          </div>
+          <div class="step-aside reveal">— Delivered at dawn</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== APP SHOWCASE (scroll-driven) ====================== -->
+  <section class="showcase dark-section" id="showcase">
+    <div class="showcase-pin">
+      <div class="wrap">
+        <div class="showcase-header">
+          <div class="section-label showcase-label reveal"><span class="line"></span><span>03 — In your hand</span></div>
+        </div>
+        <div class="showcase-stage">
+
+          <div class="chapters">
+            <div class="chapter active" data-chapter="0">
+              <div class="chap-num">01 — Digitise</div>
+              <h3 class="chap-headline">Your wardrobe, in five minutes.</h3>
+              <p class="chap-body">Photograph each piece once. We tag colour, brand, silhouette, and season automatically.</p>
+            </div>
+            <div class="chapter" data-chapter="1">
+              <div class="chap-num">02 — Personalise</div>
+              <h3 class="chap-headline">Tell us who you are.</h3>
+              <p class="chap-body">A few preferences. Your taste becomes the brief. The app learns gently from every yes and no.</p>
+            </div>
+            <div class="chapter" data-chapter="2">
+              <div class="chap-num">03 — The Edit</div>
+              <h3 class="chap-headline">Receive your edit.</h3>
+              <p class="chap-body">Each morning, a single outfit — considered, contextual, composed entirely from clothes you already love.</p>
+            </div>
+            <div class="chapter" data-chapter="3">
+              <div class="chap-num">04 — Start</div>
+              <h3 class="chap-headline">Your wardrobe is waiting.</h3>
+              <p class="chap-body">Free to try. No credit card. Cancel anytime.</p>
+            </div>
+          </div>
+
+          <div class="phone-frame">
+            <div class="dynamic-island" aria-hidden="true"></div>
+            <div class="phone-screen">
+
+              <!-- Chapter 1: Upload -->
+              <div class="screen active" data-chapter="0">
+                <div class="upload-grid">
+                  <div class="upload-item"><div class="thumb"></div><div class="bar-s"></div><div class="bar-l"></div></div>
+                  <div class="upload-item"><div class="thumb"></div><div class="bar-s"></div><div class="bar-l"></div></div>
+                  <div class="upload-item"><div class="thumb"></div><div class="bar-s"></div><div class="bar-l"></div></div>
+                  <div class="upload-item"><div class="thumb"></div><div class="bar-s"></div><div class="bar-l"></div></div>
+                  <div class="upload-item"><div class="thumb"></div><div class="bar-s"></div><div class="bar-l"></div></div>
+                  <div class="upload-item"><div class="thumb"></div><div class="bar-s"></div><div class="bar-l"></div></div>
+                </div>
+                <div class="check-badge" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 10 L8.5 14.5 L16 6" stroke="#FAFAF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Chapter 2: Style -->
+              <div class="screen" data-chapter="1">
+                <div class="style-question">What's your style vibe?</div>
+                <div class="style-chips">
+                  <span class="chip">Minimal</span>
+                  <span class="chip">Classic</span>
+                  <span class="chip">Smart Casual</span>
+                  <span class="chip">Streetwear</span>
+                  <span class="chip">Relaxed</span>
+                  <span class="chip">Edgy</span>
+                  <span class="chip">Preppy</span>
+                  <span class="chip">Sporty</span>
+                  <span class="chip">Creative</span>
+                </div>
+              </div>
+
+              <!-- Chapter 3: Outfit -->
+              <div class="screen" data-chapter="2">
+                <div class="chat-area">
+                  <div class="user-bubble">Smart casual dinner look</div>
+                  <div class="assistant-card">
+                    <div class="outfit-grid">
+                      <div class="thumb"></div>
+                      <div class="thumb"></div>
+                      <div class="thumb"></div>
+                      <div class="thumb"></div>
+                    </div>
+                    <div class="outfit-title">Spring Dinner Elegance</div>
+                    <div class="tag-chips">
+                      <span>Spring</span>
+                      <span>Nights Out</span>
+                      <span>Smart Casual</span>
+                    </div>
+                    <div class="ft-label">Final Touches</div>
+                    <div class="accessories">
+                      <div class="circ"></div>
+                      <div class="circ"></div>
+                      <div class="circ"></div>
+                    </div>
+                    <div class="outfit-actions">
+                      <button type="button">Save Look</button>
+                      <button type="button">More like this</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Chapter 4: CTA -->
+              <div class="screen" data-chapter="3">
+                <div class="home-header">The Edit</div>
+                <div class="home-subtitle">Your outfits, curated by AI</div>
+                <div class="sparkle" aria-hidden="true"></div>
+                <div class="home-prompt">How can I help you dress today?</div>
+                <div class="home-input" aria-hidden="true"></div>
+                <a class="home-cta" href="https://chic-curator.lovable.app/auth">Try it free <span class="arrow">→</span></a>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== PRICING ====================== -->
+  <section class="pricing" id="pricing">
+    <div class="wrap">
+      <div class="pricing-head">
+        <div class="section-label reveal" style="justify-content:center"><span class="line"></span><span>03 — Membership</span><span class="line"></span></div>
+        <h2 class="reveal">Considered pricing. No hidden seams.</h2>
+        <p class="reveal">Begin with the free tier. Move up only when the wardrobe calls for more. Cancel at any point — nothing is locked behind a subscription wall.</p>
+
+        <div class="toggle-wrap reveal">
+          <div class="toggle" id="toggle" role="tablist" aria-label="Billing period" data-state="annual">
+            <span class="pill" aria-hidden="true"></span>
+            <button type="button" data-period="annual" class="active" aria-pressed="true">Annual</button>
+            <button type="button" data-period="monthly" aria-pressed="false">Monthly</button>
+          </div>
+          <span class="save-note" id="save-note">Save 17%</span>
+        </div>
+      </div>
+
+      <div class="plans">
+
+        <!-- Free -->
+        <article class="plan reveal">
+          <h3>Free</h3>
+          <p class="plan-tagline">A daily outfit. Forever. No card required.</p>
+
+          <div class="price-block">
+            <span class="price-anim">
+              <span class="price">€0</span>
+            </span>
+            <span class="price-period">/ always</span>
+          </div>
+
+          <ul class="plan-ul">
+            <li>One outfit suggestion per day</li>
+            <li>Wardrobe library up to 20 pieces</li>
+            <li>Basic colour &amp; weather matching</li>
+            <li>Save three looks at a time</li>
+          </ul>
+
+          <a class="btn btn-ghost magnet" href="https://chic-curator.lovable.app/auth">Start free <span class="arrow">→</span></a>
+          <span class="plan-billing">No credit card.</span>
+        </article>
+
+        <!-- Standard -->
+        <article class="plan featured reveal">
+          <span class="badge">— Most chosen</span>
+          <h3>Standard</h3>
+          <p class="plan-tagline">For the everyday wardrobe, properly seen.</p>
+
+          <div class="price-block">
+            <span class="price-anim">
+              <span class="price" data-annual="€4" data-monthly="€5">€4</span>
+              <span class="price-cents" data-annual=".99" data-monthly=".99">.99</span>
+            </span>
+            <span class="price-period">/ month</span>
+          </div>
+
+          <ul class="plan-ul">
+            <li>Unlimited daily outfits &amp; refreshes</li>
+            <li>Wardrobe library up to 50 pieces</li>
+            <li>Occasion, weather &amp; mood styling</li>
+            <li>Save &amp; organise unlimited looks</li>
+          </ul>
+
+          <a class="btn magnet" href="https://chic-curator.lovable.app/auth">Choose Standard <span class="arrow">→</span></a>
+          <span class="plan-billing" data-annual="Billed annually — €59.88 / yr" data-monthly="Billed monthly — cancel anytime">Billed annually — €59.88 / yr</span>
+        </article>
+
+        <!-- Premium -->
+        <article class="plan reveal">
+          <h3>Premium</h3>
+          <p class="plan-tagline">A closer, more considered styling relationship.</p>
+
+          <div class="price-block">
+            <span class="price-anim">
+              <span class="price" data-annual="€7" data-monthly="€9">€7</span>
+              <span class="price-cents" data-annual=".99" data-monthly=".99">.99</span>
+            </span>
+            <span class="price-period">/ month</span>
+          </div>
+
+          <ul class="plan-ul">
+            <li>Everything in Standard</li>
+            <li>Weekly capsule edits &amp; travel packing</li>
+            <li>Gap analysis — what your wardrobe is missing</li>
+          </ul>
+
+          <a class="btn btn-ghost magnet" href="https://chic-curator.lovable.app/auth">Choose Premium <span class="arrow">→</span></a>
+          <span class="plan-billing" data-annual="Billed annually — €95.88 / yr" data-monthly="Billed monthly — cancel anytime">Billed annually — €95.88 / yr</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== VALIDATION ====================== -->
+  <section class="validation dark-section" id="proof">
+    <div class="wrap">
+      <div class="section-label reveal"><span class="line"></span><span>04 — Why it works</span></div>
+      <div class="validation-head">
+        <h2 class="reveal">Built on <em>listening</em> first. Then designing.</h2>
+        <p class="lede reveal">Before a single line of code was written, we spoke to the people we wanted to serve — across Madrid, Barcelona, Valencia — and let their answers shape what we built.</p>
+      </div>
+
+      <div class="stats" id="stats">
+        <div class="stat reveal">
+          <div class="stat-num" data-count-to="154" data-decimals="0">0</div>
+          <p class="stat-label">Survey respondents across urban Spain, aged 18–30 and fashion-engaged.</p>
+        </div>
+        <div class="stat reveal">
+          <div class="stat-num" data-count-to="72.7" data-decimals="1">0.0<span class="unit">%</span></div>
+          <p class="stat-label">Found the concept <em>very</em> or <em>extremely</em> appealing on first encounter.</p>
+        </div>
+        <div class="stat reveal">
+          <div class="stat-num" data-count-to="10" data-decimals="0">0</div>
+          <p class="stat-label">In-depth customer interviews, each translating lived morning routines into product.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== FINAL CTA ====================== -->
+  <section class="final">
+    <div class="wrap">
+      <h2 class="reveal">Your wardrobe is full.<span class="soft">Your outfits are waiting.</span></h2>
+      <a class="btn magnet reveal" href="https://chic-curator.lovable.app/auth">Try it free <span class="arrow">→</span></a>
+      <div class="fine reveal">Free forever · No credit card</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ====================== FOOTER ====================== -->
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 The Closet Edit. Madrid, Spain.</div>
+    <div class="foot-links">
+      <a href="#pricing">Pricing</a>
+      <a href="#how">How it works</a>
+      <a href="https://chic-curator.lovable.app/auth">Sign in</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to top -->
+<button class="to-top" id="to-top" aria-label="Back to top">↑</button>
+
+<script>
+(function () {
+  'use strict';
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- Split hero headline into words ----------
+  document.querySelectorAll('.split').forEach((el) => {
+    const baseDelay = parseInt(el.dataset.splitDelay || '0', 10);
+    const text = el.textContent;
+    el.textContent = '';
+    const frag = document.createDocumentFragment();
+    text.split(/(\s+)/).forEach((chunk) => {
+      if (/^\s+$/.test(chunk)) {
+        frag.appendChild(document.createTextNode(chunk));
+      } else if (chunk.length) {
+        const w = document.createElement('span');
+        w.className = 'word';
+        w.textContent = chunk;
+        frag.appendChild(w);
+      }
+    });
+    el.appendChild(frag);
+    const words = el.querySelectorAll('.word');
+    words.forEach((w, i) => {
+      w.style.transitionDelay = (baseDelay + i * 80) + 'ms';
+    });
+  });
+
+  // ---------- Trigger hero reveal on load ----------
+  function triggerHero() {
+    document.querySelectorAll('.hero .split').forEach((el) => el.classList.add('in'));
+    document.querySelectorAll('.hero .reveal').forEach((el) => {
+      const d = parseInt(el.dataset.revealDelay || '0', 10);
+      el.style.transitionDelay = d + 'ms';
+      requestAnimationFrame(() => el.classList.add('in'));
+    });
+  }
+
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    requestAnimationFrame(triggerHero);
+  } else {
+    window.addEventListener('DOMContentLoaded', () => requestAnimationFrame(triggerHero));
+  }
+
+  // ---------- Scroll-triggered reveals (non-hero) ----------
+  document.querySelectorAll('section:not(.hero), footer').forEach((section) => {
+    section.querySelectorAll('.reveal').forEach((el, i) => {
+      el.dataset._stagger = (i * 80);
+    });
+  });
+
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const stagger = parseInt(el.dataset._stagger || '0', 10);
+      el.style.transitionDelay = stagger + 'ms';
+      el.classList.add('in');
+      revealObs.unobserve(el);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('section:not(.hero) .reveal, footer .reveal').forEach((el) => {
+    revealObs.observe(el);
+  });
+
+  // ---------- Feature column line reveal ----------
+  const featureObs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const features = entry.target.querySelectorAll('.feature');
+      features.forEach((f, i) => {
+        setTimeout(() => f.classList.add('in'), i * 160);
+      });
+      featureObs.unobserve(entry.target);
+    });
+  }, { threshold: 0.2 });
+
+  const fgrid = document.querySelector('.features-grid');
+  if (fgrid) featureObs.observe(fgrid);
+
+  // ---------- Nav scrolled state + to-top button ----------
+  const nav = document.getElementById('nav');
+  const toTop = document.getElementById('to-top');
+
+  function onWindowScroll() {
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 80);
+    toTop.classList.toggle('visible', y > 400);
+  }
+  window.addEventListener('scroll', onWindowScroll, { passive: true });
+  onWindowScroll();
+
+  toTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+
+  // ---------- Pricing toggle ----------
+  const toggle = document.getElementById('toggle');
+  const saveNote = document.getElementById('save-note');
+
+  if (toggle) {
+    toggle.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-period]');
+      if (!btn) return;
+      const period = btn.dataset.period;
+      if (toggle.dataset.state === period) return;
+
+      toggle.dataset.state = period;
+      toggle.querySelectorAll('button').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      saveNote.classList.toggle('hidden', period !== 'annual');
+
+      const priceGroups = document.querySelectorAll('.price-anim, .plan-billing');
+      priceGroups.forEach((grp) => grp.classList.add('fade'));
+      setTimeout(() => {
+        document.querySelectorAll('[data-' + period + ']').forEach((el) => {
+          el.textContent = el.getAttribute('data-' + period);
+        });
+        priceGroups.forEach((grp) => grp.classList.remove('fade'));
+      }, 150);
+    });
+  }
+
+  // ---------- Stats counter ----------
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+
+  function animateCount(el) {
+    const target = parseFloat(el.dataset.countTo);
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const hasUnit = el.querySelector('.unit');
+    const unitHtml = hasUnit ? hasUnit.outerHTML : '';
+    const duration = reduced ? 1 : 1500;
+    const start = performance.now();
+
+    function frame(now) {
+      const t = Math.min(1, (now - start) / duration);
+      const v = target * easeOut(t);
+      el.innerHTML = v.toFixed(decimals) + unitHtml;
+      if (t < 1) requestAnimationFrame(frame);
+      else el.innerHTML = target.toFixed(decimals) + unitHtml;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  const statsObs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.querySelectorAll('[data-count-to]').forEach((el) => animateCount(el));
+      statsObs.unobserve(entry.target);
+    });
+  }, { threshold: 0.25 });
+
+  const statsEl = document.getElementById('stats');
+  if (statsEl) statsObs.observe(statsEl);
+
+  // ---------- Magnetic buttons ----------
+  const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (isFinePointer && !reduced) {
+    const magnets = document.querySelectorAll('.magnet');
+    const RADIUS = 80;
+    const MAX_SHIFT = 6;
+    const tracked = new Set();
+
+    function updateMagnet(btn, clientX, clientY) {
+      const r = btn.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      const dx = clientX - cx;
+      const dy = clientY - cy;
+      const dist = Math.hypot(dx, dy);
+      const reach = Math.max(r.width, r.height) / 2 + RADIUS;
+
+      if (dist < reach) {
+        btn.classList.add('is-magnet');
+        const pull = 1 - Math.min(1, dist / reach);
+        const mx = (dx / reach) * MAX_SHIFT * 2 * pull;
+        const my = (dy / reach) * MAX_SHIFT * 2 * pull;
+        const clampedX = Math.max(-MAX_SHIFT, Math.min(MAX_SHIFT, mx));
+        const clampedY = Math.max(-MAX_SHIFT, Math.min(MAX_SHIFT, my));
+        btn.style.setProperty('--mx', clampedX.toFixed(2) + 'px');
+        btn.style.setProperty('--my', clampedY.toFixed(2) + 'px');
+        tracked.add(btn);
+      } else if (tracked.has(btn)) {
+        btn.classList.remove('is-magnet');
+        btn.style.setProperty('--mx', '0px');
+        btn.style.setProperty('--my', '0px');
+        tracked.delete(btn);
+      }
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      magnets.forEach((btn) => updateMagnet(btn, e.clientX, e.clientY));
+    }, { passive: true });
+
+    window.addEventListener('mouseleave', () => {
+      magnets.forEach((btn) => {
+        btn.classList.remove('is-magnet');
+        btn.style.setProperty('--mx', '0px');
+        btn.style.setProperty('--my', '0px');
+      });
+      tracked.clear();
+    });
+  }
+
+  // ---------- Custom cursor + dark-section tracking ----------
+  if (isFinePointer && !reduced) {
+    document.documentElement.classList.add('has-cursor');
+    const dot = document.querySelector('.cursor-dot');
+    let tx = -100, ty = -100, cx = -100, cy = -100;
+    let raf = null;
+
+    function render() {
+      cx += (tx - cx) * 0.22;
+      cy += (ty - cy) * 0.22;
+      dot.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0) translate(-50%,-50%)';
+      raf = requestAnimationFrame(render);
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+      if (cx < 0 && cy < 0) { cx = tx; cy = ty; }
+      if (!raf) raf = requestAnimationFrame(render);
+      dot.classList.remove('is-hidden');
+    }, { passive: true });
+
+    window.addEventListener('mouseleave', () => dot.classList.add('is-hidden'));
+    window.addEventListener('mouseenter', () => dot.classList.remove('is-hidden'));
+
+    const hoverSelector = 'a, button, .btn, [role="button"]';
+    document.addEventListener('mouseover', (e) => {
+      if (e.target.closest(hoverSelector)) dot.classList.add('is-hover');
+    });
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest(hoverSelector)) dot.classList.remove('is-hover');
+    });
+
+    const darkSections = document.querySelectorAll('.dark-section');
+
+    function updateDarkState() {
+      let onDark = false;
+      darkSections.forEach((s) => {
+        const r = s.getBoundingClientRect();
+        const vhMid = window.innerHeight / 2;
+        if (r.top < vhMid && r.bottom > vhMid) onDark = true;
+      });
+      dot.classList.toggle('is-dark', onDark);
+    }
+
+    window.addEventListener('scroll', updateDarkState, { passive: true });
+    window.addEventListener('resize', updateDarkState, { passive: true });
+    updateDarkState();
+  }
+
+  // ---------- Scroll-driven showcase chapters ----------
+  (function initShowcase() {
+    const showcase = document.getElementById('showcase');
+    if (!showcase) return;
+
+    const chapters = Array.from(showcase.querySelectorAll('.chapter'));
+    const screens = Array.from(showcase.querySelectorAll('.screen'));
+
+    let currentIdx = 0;
+    let initialized = false;
+    let timers = [];
+    let ticking = false;
+
+    function clearTimers() {
+      timers.forEach((t) => clearTimeout(t));
+      timers = [];
+    }
+
+    function resetChapter(screen) {
+      screen.querySelectorAll('.visible').forEach((el) => el.classList.remove('visible'));
+      if (screen.dataset.chapter === '1') {
+        screen.querySelectorAll('.chip.selected').forEach((c) => c.classList.remove('selected'));
+      }
+    }
+
+    function showComplete(screen) {
+      screen.querySelectorAll(
+        '.upload-item, .check-badge, .style-question, .chip, ' +
+        '.user-bubble, .assistant-card, .outfit-grid .thumb, .outfit-title, ' +
+        '.tag-chips span, .ft-label, .accessories .circ, .outfit-actions button, ' +
+        '.home-header, .home-subtitle, .sparkle, .home-prompt, .home-input, .home-cta'
+      ).forEach((el) => el.classList.add('visible'));
+
+      if (screen.dataset.chapter === '1') {
+        ['Minimal', 'Classic', 'Smart Casual'].forEach((name) => {
+          const chip = Array.from(screen.querySelectorAll('.chip'))
+            .find((c) => c.textContent.trim() === name);
+          if (chip) chip.classList.add('selected');
+        });
+      }
+    }
+
+    function runChapterAnimation(idx) {
+      const screen = screens[idx];
+      if (!screen) return;
+
+      if (idx === 0) {
+        const items = screen.querySelectorAll('.upload-item');
+        items.forEach((item, i) => {
+          timers.push(setTimeout(() => item.classList.add('visible'), 400 + i * 200));
+        });
+        const badge = screen.querySelector('.check-badge');
+        if (badge) {
+          timers.push(setTimeout(() => badge.classList.add('visible'), 400 + 6 * 200 + 250));
+        }
+      } else if (idx === 1) {
+        const q = screen.querySelector('.style-question');
+        if (q) timers.push(setTimeout(() => q.classList.add('visible'), 300));
+
+        const chips = screen.querySelectorAll('.chip');
+        chips.forEach((chip, i) => {
+          timers.push(setTimeout(() => chip.classList.add('visible'), 500 + i * 80));
+        });
+
+        const selTargets = ['Minimal', 'Classic', 'Smart Casual'];
+        const selDelays = [1500, 1900, 2300];
+        selTargets.forEach((name, i) => {
+          const chip = Array.from(chips).find((c) => c.textContent.trim() === name);
+          if (chip) {
+            timers.push(setTimeout(() => chip.classList.add('selected'), selDelays[i]));
+          }
+        });
+      } else if (idx === 2) {
+        const userBubble = screen.querySelector('.user-bubble');
+        const card = screen.querySelector('.assistant-card');
+        const thumbs = screen.querySelectorAll('.outfit-grid .thumb');
+        const title = screen.querySelector('.outfit-title');
+        const tags = screen.querySelectorAll('.tag-chips span');
+        const ftLabel = screen.querySelector('.ft-label');
+        const circs = screen.querySelectorAll('.accessories .circ');
+        const buttons = screen.querySelectorAll('.outfit-actions button');
+
+        if (userBubble) timers.push(setTimeout(() => userBubble.classList.add('visible'), 200));
+        if (card) timers.push(setTimeout(() => card.classList.add('visible'), 800));
+        thumbs.forEach((t, i) => {
+          timers.push(setTimeout(() => t.classList.add('visible'), 1000 + i * 100));
+        });
+        if (title) timers.push(setTimeout(() => title.classList.add('visible'), 1400));
+        tags.forEach((tag, i) => {
+          timers.push(setTimeout(() => tag.classList.add('visible'), 1500 + i * 150));
+        });
+        if (ftLabel) timers.push(setTimeout(() => ftLabel.classList.add('visible'), 1850));
+        circs.forEach((c, i) => {
+          timers.push(setTimeout(() => c.classList.add('visible'), 1950 + i * 100));
+        });
+        buttons.forEach((b, i) => {
+          timers.push(setTimeout(() => b.classList.add('visible'), 2200 + i * 100));
+        });
+      } else if (idx === 3) {
+        const seq = ['.home-header', '.home-subtitle', '.sparkle',
+                     '.home-prompt', '.home-input', '.home-cta'];
+        seq.forEach((sel, i) => {
+          const el = screen.querySelector(sel);
+          if (el) timers.push(setTimeout(() => el.classList.add('visible'), 200 + i * 160));
+        });
+      }
+    }
+
+    function activateChapter(idx, skipAnim) {
+      if (idx === currentIdx && initialized) return;
+
+      clearTimers();
+      const skipForInit = !initialized;
+      initialized = true;
+      currentIdx = idx;
+
+      chapters.forEach((c) => c.classList.remove('active'));
+      screens.forEach((s) => s.classList.remove('active'));
+
+      chapters[idx].classList.add('active');
+      screens[idx].classList.add('active');
+
+      timers.push(setTimeout(() => {
+        screens.forEach((s, i) => { if (i !== idx) resetChapter(s); });
+        resetChapter(screens[idx]);
+        if (skipAnim || skipForInit || reduced) {
+          showComplete(screens[idx]);
+        } else {
+          runChapterAnimation(idx);
+        }
+      }, 220));
+    }
+
+    function computeIdx() {
+      const rect = showcase.getBoundingClientRect();
+      const totalScroll = showcase.offsetHeight - window.innerHeight;
+      if (totalScroll <= 0) return 0;
+      const scrolled = Math.max(0, Math.min(totalScroll, -rect.top));
+      const progress = scrolled / totalScroll;
+      return Math.min(3, Math.max(0, Math.floor(progress * 4)));
+    }
+
+    function onShowcaseScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const idx = computeIdx();
+        activateChapter(idx);
+        ticking = false;
+      });
+    }
+
+    window.addEventListener('scroll', onShowcaseScroll, { passive: true });
+    window.addEventListener('resize', onShowcaseScroll, { passive: true });
+
+    // Initialize
+    setTimeout(() => {
+      const idx = computeIdx();
+      activateChapter(idx);
+    }, 60);
+  })();
+})();
+</script>
+
+</body>
+</html>
